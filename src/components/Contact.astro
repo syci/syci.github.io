@@ -1,0 +1,89 @@
+---
+import { site } from '../config';
+
+type Item = {
+  label: string;
+  value: string;
+  href?: string;
+  pending: boolean;
+  note?: string;
+  rel?: string;
+};
+
+const email = site.email.trim();
+const linkedin = site.linkedin.trim();
+const x = site.xHandle.trim();
+const xHref = x ? (x.startsWith('http') ? x : `https://x.com/${x.replace(/^@/, '')}`) : '';
+
+const items: Item[] = [
+  {
+    label: 'GitHub',
+    value: site.github.handle,
+    href: site.github.url,
+    pending: false,
+    note: `github.com/${site.github.handle}`,
+    rel: 'me noopener noreferrer',
+  },
+  email
+    ? { label: 'Correo', value: email, href: `mailto:${email}`, pending: false }
+    : { label: 'Correo', value: 'TODO: correo electrónico.', pending: true },
+  linkedin.startsWith('http')
+    ? {
+        label: 'LinkedIn',
+        value: 'Perfil de LinkedIn',
+        href: linkedin,
+        pending: false,
+        note: linkedin.replace(/^https?:\/\//, ''),
+        rel: 'me noopener noreferrer',
+      }
+    : { label: 'LinkedIn', value: 'TODO: URL de LinkedIn.', pending: true },
+  x
+    ? {
+        label: 'X',
+        value: x.startsWith('http') ? x : `@${x.replace(/^@/, '')}`,
+        href: xHref,
+        pending: false,
+        rel: 'me noopener noreferrer',
+      }
+    : { label: 'X', value: 'TODO: usuario de X. La cuenta ya existe.', pending: true },
+];
+---
+
+<section id="contacto" aria-labelledby="contacto-titulo" class="border-t border-line">
+  <div class="wrap py-16 sm:py-24">
+    <p class="kicker">04</p>
+    <h2 id="contacto-titulo" class="mt-3 text-4xl text-balance sm:text-5xl">Contacto</h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      El enlace de GitHub ya está activo. Correo, LinkedIn y X quedan pendientes.
+    </p>
+    <ul class="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2">
+      {
+        items.map((item) => (
+          <li class="h-full">
+            {item.pending || !item.href ? (
+              <div class="todo h-full">
+                <p class="todo-kicker">Pendiente</p>
+                <h3 class="mt-3 text-2xl">{item.label}</h3>
+                <p class="mt-2 mb-0">{item.value}</p>
+              </div>
+            ) : (
+              <a
+                class="block h-full rounded-2xl border border-line bg-elev p-5 no-underline hover:border-accent sm:p-6"
+                href={item.href}
+                rel={item.rel}
+                target={item.href.startsWith('http') ? '_blank' : undefined}
+              >
+                <p class="kicker">{item.label}</p>
+                <h3 class="mt-3 text-2xl text-ink">{item.value}</h3>
+                {item.note && <p class="mt-2 mb-0 break-words text-sm text-muted">{item.note}</p>}
+                {item.href.startsWith('http') && (
+                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                )}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

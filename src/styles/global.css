@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-elev: var(--elev);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --canvas: #f3efe8;
+  --elev: #fffcf8;
+  --ink: #16212b;
+  --muted: #3e5160;
+  --line: #e0d6c8;
+  --accent: #0a4f66;
+  --on-accent: #f5fbfc;
+  --accent-soft: #e3f2f6;
+  --gold: #8a682c;
+  --gold-soft: #f8f1df;
+  --gold-ink: #5c430f;
+  --shadow: 0 24px 50px -28px rgb(22 33 43 / 0.45);
+  color-scheme: light;
+}
+
+:root.dark {
+  --canvas: #0e141b;
+  --elev: #17202a;
+  --ink: #f3efe6;
+  --muted: #c1ccd4;
+  --line: #314051;
+  --accent: #9ad8e4;
+  --on-accent: #06242c;
+  --accent-soft: #14323c;
+  --gold: #e6c98a;
+  --gold-soft: #2a2419;
+  --gold-ink: #f3e0b5;
+  --shadow: 0 24px 50px -28px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 110% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+      radial-gradient(ellipse 45% 35% at -15% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 60%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(72rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .todo {
+    border: 1px dashed color-mix(in srgb, var(--gold) 70%, var(--line));
+    background: var(--gold-soft);
+    color: var(--ink);
+    border-radius: 1rem;
+    padding: 1rem 1.15rem;
+  }
+
+  .todo-kicker {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+
+  .flag {
+    display: inline-flex;
+    width: 1.35rem;
+    height: 0.95rem;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    flex: none;
+  }
+
+  .flag > span {
+    flex: 1;
+    display: block;
+  }
+
+  .flag > span:nth-child(1) {
+    background: #f5f5f3;
+  }
+
+  .flag > span:nth-child(2) {
+    background: #0a4f9a;
+  }
+
+  .flag > span:nth-child(3) {
+    background: #f0c419;
+  }
+
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 80;
+    transform: translateY(-200%);
+    background: var(--elev);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--canvas) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 48rem) {
+  .wrap {
+    width: min(72rem, calc(100% - 4rem));
+  }
+}

@@ -1,0 +1,81 @@
+---
+import { site } from '../config';
+import { withBase } from '../lib/paths';
+
+const links = [
+  ['Sobre mí', '#sobre-mi'],
+  ['Especialidades', '#especialidades'],
+  ['OCA', '#contribuciones'],
+  ['Contacto', '#contacto'],
+] as const;
+---
+
+<header class="site-header">
+  <div class="wrap flex items-center justify-between gap-3 py-3">
+    <a href={withBase('/')} class="flex min-w-0 items-center gap-3 no-underline">
+      <span
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent font-display text-xl text-on-accent"
+        aria-hidden="true">M</span
+      >
+      <span class="min-w-0 leading-tight">
+        <span class="block truncate font-display text-lg text-ink">{site.shortName}</span>
+        <span class="hidden text-xs text-muted sm:block">Odoo · Canarias</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Secciones">
+        {
+          links.map(([label, hash]) => (
+            <a
+              href={withBase(hash)}
+              class="rounded-full px-3 py-2 text-sm font-semibold text-ink no-underline hover:bg-elev hover:text-accent"
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <button
+        type="button"
+        data-theme-toggle
+        class="grid h-11 w-11 place-items-center rounded-full border border-line bg-elev text-ink"
+        aria-pressed="false"
+        aria-label="Activar tema oscuro"
+      >
+        <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M16.2 3.4A7.8 7.8 0 1 0 20.6 15 6.2 6.2 0 0 1 16.2 3.4z"></path>
+        </svg>
+        <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.4"></circle>
+          <path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"></path>
+        </svg>
+      </button>
+
+      <details class="relative md:hidden">
+        <summary
+          class="flex h-11 cursor-pointer items-center rounded-full border border-line bg-elev px-4 text-sm font-semibold"
+        >
+          Menú
+        </summary>
+        <nav
+          class="absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-line bg-elev p-2 shadow-[var(--shadow)]"
+          aria-label="Secciones"
+        >
+          {
+            links.map(([label, hash]) => (
+              <a
+                href={withBase(hash)}
+                class="flex min-h-11 items-center rounded-xl px-3 font-semibold text-ink no-underline hover:bg-canvas"
+                onclick="this.closest('details')?.removeAttribute('open')"
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

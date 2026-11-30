@@ -1,0 +1,55 @@
+---
+import { isPlaceholder, site } from '../config';
+import { withBase } from '../lib/paths';
+---
+
+<section id="inicio" class="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.8fr)]">
+  <div>
+    <p class="m-0 flex items-center gap-2 text-sm font-semibold text-muted">
+      <span class="flag" aria-hidden="true"><span></span><span></span><span></span></span>
+      {site.location}
+    </p>
+    <h1 class="mt-4 text-[2.55rem] text-balance sm:text-6xl lg:text-7xl">{site.name}</h1>
+    <p class="mt-5 max-w-xl text-xl text-accent text-pretty sm:text-2xl">{site.role}</p>
+
+    {
+      isPlaceholder(site.intro) ? (
+        <div class="todo mt-8 max-w-xl">
+          <p class="todo-kicker">Pendiente</p>
+          <p class="mt-2 mb-0 text-lg">{site.intro}</p>
+        </div>
+      ) : (
+        <p class="mt-8 max-w-xl text-lg leading-relaxed">{site.intro}</p>
+      )
+    }
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-semibold text-on-accent no-underline hover:opacity-90"
+        href={withBase('#especialidades')}>Ver especialidades</a
+      >
+      <a
+        class="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-elev px-5 font-semibold text-ink no-underline hover:border-accent hover:text-accent"
+        href={withBase('#contacto')}>Contacto</a
+      >
+    </div>
+  </div>
+
+  <aside class="rounded-3xl border border-line bg-elev p-6 shadow-[var(--shadow)] sm:p-7">
+      <p class="kicker">Perfil</p>
+      <p class="mt-3 mb-0 font-display text-3xl text-ink">{site.shortName}</p>
+      <p class="mt-1 mb-0 text-muted">
+        <a class="text-accent underline underline-offset-4" href={site.github.url} target="_blank" rel="me noopener noreferrer">
+          github.com/{site.github.handle}
+          <span class="sr-only"> (se abre en una pestaña nueva)</span>
+        </a>
+      </p>
+      <ul class="mt-6 flex list-none flex-wrap gap-2 p-0">
+        {
+          site.tags.map((tag) => (
+            <li class="rounded-full border border-line bg-canvas px-3 py-1 text-sm font-semibold">{tag}</li>
+          ))
+        }
+      </ul>
+  </aside>
+</section>

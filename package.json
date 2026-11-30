@@ -1,0 +1,25 @@
+{
+  "name": "syci-github-io",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sitio personal de Mario José Montes Penichet",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "fetch-prs": "node scripts/fetch-oca-prs.mjs",
+    "test": "node --test scripts/oca-prs.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
+  }
+}

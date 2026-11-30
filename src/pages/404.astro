@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout title="Página no encontrada" description="Esa dirección no existe en el sitio de Mario José Montes Penichet.">
+  <section class="wrap py-24 sm:py-32">
+    <p class="kicker">404</p>
+    <h1 class="mt-3 text-4xl text-balance sm:text-6xl">Esta página no existe</h1>
+    <p class="mt-4 max-w-xl text-lg text-muted">El enlace no corresponde a ninguna sección del sitio.</p>
+    <a
+      class="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-semibold text-on-accent no-underline hover:opacity-90"
+      href={withBase('/')}>Volver al inicio</a
+    >
+  </section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+{
+  "OCA/l10n-spain#5395": "Arreglo del SII: si el número de factura llevaba espacios al inicio o al final, Hacienda lo guardaba recortado y Odoo no reconocía la respuesta. Ahora sí la asocia bien.",
+  "OCA/l10n-spain#5260": "En Odoo 18, un usuario de contabilidad de solo consulta ya no recibe un error al abrir facturas del SII.",
+  "OCA/l10n-spain#5265": "En Odoo 18, un usuario de contabilidad de solo consulta ya puede ver las claves de percepción del modelo 190 sin error.",
+  "OCA/l10n-spain#4569": "Exención de IGIC para el arrendamiento de vivienda en Canarias (Ley 4/2012), comunicada correctamente con Veri*Factu.",
+  "OCA/web#3271": "Elegir el tamaño de letra (9, 10, 12 o 14) de facturas y presupuestos en PDF en Odoo 16.",
+  "OCA/web#3371": "La misma opción de tamaño de letra en PDF, ahora en Odoo 17.",
+  "OCA/l10n-spain#4443": "Veri*Factu: el identificador del programa de facturación (Id. SIF) queda limitado a 2 caracteres, como pide Hacienda.",
+  "OCA/l10n-spain#4440": "Corrige un error interno que impedía instalar Veri*Factu en algunas bases de datos de Odoo 16.",
+  "OCA/sale-workflow#4033": "En Odoo 17 (versión inicial), indicar en cada cliente qué tarifas de precios tiene permitidas.",
+  "OCA/stock-logistics-workflow#2532": "Mantenimiento técnico de la plantilla del repositorio de almacén (Odoo 14)."
+}
