@@ -1,0 +1,136 @@
+---
+import { isPlaceholder, site } from '../config';
+import { withBase } from '../lib/paths';
+
+const focus = site.tags.slice(0, 3);
+
+type Tok = { kind: 'muted' | 'blue' | 'accent'; text: string };
+const tone = {
+  muted: 'text-muted',
+  blue: 'text-blue',
+  accent: 'text-accent',
+} as const;
+
+const code: Tok[][] = [
+  [{ kind: 'muted', text: '{' }],
+  [
+    { kind: 'muted', text: '  ' },
+    { kind: 'blue', text: 'name' },
+    { kind: 'muted', text: ': ' },
+    { kind: 'accent', text: `"${site.name}"` },
+    { kind: 'muted', text: ',' },
+  ],
+  [
+    { kind: 'muted', text: '  ' },
+    { kind: 'blue', text: 'role' },
+    { kind: 'muted', text: ': ' },
+    { kind: 'accent', text: '"odoo"' },
+    { kind: 'muted', text: ',' },
+  ],
+  [
+    { kind: 'muted', text: '  ' },
+    { kind: 'blue', text: 'location' },
+    { kind: 'muted', text: ': ' },
+    { kind: 'accent', text: `"${site.location}"` },
+    { kind: 'muted', text: ',' },
+  ],
+  [
+    { kind: 'muted', text: '  ' },
+    { kind: 'blue', text: 'github' },
+    { kind: 'muted', text: ': ' },
+    { kind: 'accent', text: `"${site.github.handle}"` },
+    { kind: 'muted', text: ',' },
+  ],
+  [
+    { kind: 'muted', text: '  ' },
+    { kind: 'blue', text: 'focus' },
+    { kind: 'muted', text: ': [' },
+    ...focus.flatMap((tag, index) => {
+      const parts: Tok[] = [{ kind: 'accent', text: `"${tag}"` }];
+      if (index < focus.length - 1) parts.push({ kind: 'muted', text: ', ' });
+      return parts;
+    }),
+    { kind: 'muted', text: ']' },
+  ],
+  [{ kind: 'muted', text: '}' }],
+];
+---
+
+<section id="inicio" class="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.9fr)]">
+  <div>
+    <p class="kicker">~/syci · canarias</p>
+    <p class="mt-4 mb-0 flex items-center gap-2 font-mono text-sm text-muted">
+      <span class="flag" aria-hidden="true"><span></span><span></span><span></span></span>
+      {site.location}
+    </p>
+    <h1 class="mt-4 text-4xl text-balance sm:text-5xl lg:text-6xl">{site.name}</h1>
+    <p class="mt-4 max-w-xl font-mono text-lg text-blue text-pretty sm:text-xl">
+      <span class="text-muted" aria-hidden="true">// </span>{site.role}
+    </p>
+
+    <ul class="mt-6 flex list-none flex-wrap gap-2 p-0" aria-label="Herramientas">
+      {
+        site.stack.map((tool) => (
+          <li>
+            <a class="badge" href={withBase('#herramientas')}>
+              {tool.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      isPlaceholder(site.intro) ? (
+        <div class="todo mt-8 max-w-xl">
+          <p class="todo-kicker">/* pendiente */</p>
+          <p class="mt-2 mb-0 font-mono text-base leading-relaxed">
+            <span class="sr-only">{site.intro}</span>
+            <span class="type-caret" aria-hidden="true" data-typewriter={site.intro}>
+              {site.intro}
+            </span>
+          </p>
+        </div>
+      ) : (
+        <p class="mt-8 max-w-xl font-mono text-base leading-relaxed">
+          <span class="sr-only">{site.intro}</span>
+          <span class="type-caret" aria-hidden="true" data-typewriter={site.intro}>
+            {site.intro}
+          </span>
+        </p>
+      )
+    }
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={withBase('#contribuciones')}>contribuciones</a>
+      <a class="btn btn-ghost" href={withBase('#contacto')}>contacto</a>
+    </div>
+  </div>
+
+  <aside class="term" aria-label="Ficha en forma de código">
+    <div class="term-bar" aria-hidden="true">
+      <span class="dot" style="background:#ff5f57"></span>
+      <span class="dot" style="background:#febc2e"></span>
+      <span class="dot" style="background:#28c840"></span>
+      <span class="ml-2">dev.ts</span>
+    </div>
+    <pre><code>{code.map((line) => <span class="block">{line.map((tok) => <span class={tone[tok.kind]}>{tok.text}</span>)}</span>)}</code></pre>
+  </aside>
+</section>
+
+<script is:inline>
+  (function () {
+    var el = document.querySelector('[data-typewriter]');
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var text = el.getAttribute('data-typewriter') || '';
+    var i = 0;
+    el.textContent = '';
+    var step = function () {
+      i += 1;
+      el.textContent = text.slice(0, i);
+      if (i < text.length) window.setTimeout(step, 26);
+    };
+    step();
+  })();
+</script>

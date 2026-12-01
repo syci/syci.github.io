@@ -1,0 +1,135 @@
+---
+import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { site } from '../config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.shortName}` : `${site.name} · Desarrollador Odoo`;
+const pageDescription = description ?? site.description;
+const origin = Astro.site ?? new URL(site.siteUrl);
+const canonicalURL = new URL(Astro.url.pathname, origin);
+const imageURL = new URL('og.png', origin);
+const sameAs = [site.github.url];
+if (site.linkedin.trim()) sameAs.push(site.linkedin.trim());
+if (site.xHandle.trim()) {
+  const handle = site.xHandle.trim();
+  sameAs.push(handle.startsWith('http') ? handle : `https://x.com/${handle.replace(/^@/, '')}`);
+}
+
+const knowsAbout = [
+  ...new Set([...site.stack.map((tool) => tool.name), ...site.specialties.map((item) => item.title)]),
+];
+
+const person: Record<string, unknown> = {
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Desarrollador Odoo',
+  description: site.description,
+  url: canonicalURL.href,
+  homeLocation: {
+    '@type': 'Place',
+    name: site.location,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: 'Canarias',
+      addressCountry: 'ES',
+    },
+  },
+  sameAs,
+  knowsAbout,
+};
+if (site.email.trim()) person.email = site.email.trim();
+if (site.photoSrc.trim()) {
+  person.image = new URL(site.photoSrc.replace(/^\//, ''), origin).href;
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: person,
+}).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta id="theme-color" name="theme-color" content="#07110c" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark = stored !== 'light';
+          document.documentElement.classList.toggle('dark', dark);
+          var meta = document.getElementById('theme-color');
+          if (meta) meta.setAttribute('content', dark ? '#07110c' : '#f3f7f4');
+        } catch (e) {}
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={site.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="keywords"
+      content="Odoo, localización española, SII, Veri*Factu, IGIC, AEAT, Agencia Tributaria Canaria, OCA, Canarias, Mario José Montes Penichet"
+    />
+    <link rel="canonical" href={canonicalURL.href} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={imageURL.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={imageURL.href} />
+    <meta name="twitter:image:alt" content={`${site.name}, ${site.role}`} />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        var button = document.querySelector('[data-theme-toggle]');
+        if (!button) return;
+        function sync() {
+          var dark = document.documentElement.classList.contains('dark');
+          button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          button.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro');
+          var meta = document.getElementById('theme-color');
+          if (meta) meta.setAttribute('content', dark ? '#07110c' : '#f3f7f4');
+        }
+        sync();
+        button.addEventListener('click', function () {
+          var dark = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', dark);
+          try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+          } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>

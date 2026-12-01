@@ -1,0 +1,27 @@
+---
+import { site } from '../config';
+import SpecialtyIcon from './SpecialtyIcon.astro';
+---
+
+<section id="especialidades" aria-labelledby="especialidades-titulo" class="border-t border-line">
+  <div class="wrap py-16 sm:py-24">
+    <p class="kicker">// 03</p>
+    <h2 id="especialidades-titulo" class="mt-3 max-w-3xl text-4xl text-balance sm:text-5xl">Especialidades</h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Localización fiscal española en Odoo, entre la Agencia Tributaria y la Agencia Tributaria Canaria.
+    </p>
+    <ul class="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-6">
+      {
+        site.specialties.map((item, index) => (
+          <li class:list={['h-full', index < 3 ? 'xl:col-span-2' : 'xl:col-span-3']}>
+            <article class="panel h-full p-5 sm:p-6">
+              <SpecialtyIcon name={item.id} />
+              <h3 class="mt-4 text-2xl">{item.title}</h3>
+              <p class="mt-2 mb-0 text-muted">{item.text}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

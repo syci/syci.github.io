@@ -1,0 +1,29 @@
+---
+import { site } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-end sm:justify-between">
+    <p class="m-0">
+      <span class="text-ink">{site.name}</span><br />
+      © {year} · Canarias
+    </p>
+    <p class="m-0 max-w-md sm:text-right">
+      Implementación propia con Astro y Tailwind. Referencia de estructura:{' '}
+      <a
+        class="text-accent underline underline-offset-4"
+        href="https://github.com/RyanFitzgerald/devportfolio"
+        target="_blank"
+        rel="noopener noreferrer">DevPortfolio</a
+      >
+      {' '}de Ryan Fitzgerald (MIT).{' '}
+      <a
+        class="text-accent underline underline-offset-4"
+        href="https://github.com/syci/syci.github.io"
+        target="_blank"
+        rel="noopener noreferrer">Código del sitio</a>.
+    </p>
+  </div>
+</footer>

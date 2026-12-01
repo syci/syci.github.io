@@ -1,0 +1,141 @@
+---
+import prData from '../data/oca-prs.json';
+import summaries from '../data/pr-summaries.json';
+
+type PullItem = {
+  key?: string;
+  repo?: string;
+  number?: number;
+  title?: string;
+  url?: string;
+  mergedAt?: string;
+};
+
+type PullFile = {
+  fetchedAt?: string | null;
+  totalCount?: number;
+  items?: PullItem[];
+};
+
+const data = prData as PullFile;
+const summaryMap = summaries as Record<string, string>;
+
+const dateFormatter = new Intl.DateTimeFormat('es-ES', {
+  timeZone: 'Atlantic/Canary',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+function formatDate(iso: string): string | null {
+  const time = Date.parse(iso);
+  if (Number.isNaN(time)) return null;
+  return dateFormatter.format(new Date(time));
+}
+
+const cards = (data.items ?? []).flatMap((item) => {
+  if (!item.url || !item.title || !item.repo || !item.mergedAt || !item.key) return [];
+  const dateLabel = formatDate(item.mergedAt);
+  if (!dateLabel) return [];
+  const summary = summaryMap[item.key]?.trim() ?? '';
+  return [
+    {
+      key: item.key,
+      repo: item.repo,
+      number: item.number,
+      title: item.title,
+      url: item.url,
+      mergedAt: item.mergedAt,
+      dateLabel,
+      summary,
+    },
+  ];
+});
+
+const total = typeof data.totalCount === 'number' ? data.totalCount : cards.length;
+const repos = new Set(cards.map((card) => card.repo)).size;
+const complete = total > 0 && cards.length >= total;
+const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
+---
+
+<section id="contribuciones" aria-labelledby="contribuciones-titulo" class="border-t border-line">
+  <div class="wrap py-16 sm:py-24">
+    <p class="kicker">// 04 · git log</p>
+    <h2 id="contribuciones-titulo" class="mt-3 max-w-3xl text-4xl text-balance sm:text-5xl">
+      Contribuciones a OCA
+    </h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Pull requests ya fusionadas en la Odoo Community Association, de la más reciente a la más antigua.
+      El título es el de GitHub. Cuando hay un resumen en castellano, aparece debajo.
+    </p>
+
+    <dl class="mt-8 grid gap-3 sm:grid-cols-3">
+      <div class="panel px-5 py-4">
+        <dt class="text-sm text-muted">PRs fusionadas</dt>
+        <dd class="m-0 mt-1 font-display text-4xl">{total}</dd>
+      </div>
+      <div class="panel px-5 py-4">
+        <dt class="text-sm text-muted">{complete ? 'Repositorios' : 'Repositorios listados'}</dt>
+        <dd class="m-0 mt-1 font-display text-4xl">{repos}</dd>
+      </div>
+      <div class="panel px-5 py-4">
+        <dt class="text-sm text-muted">Última consulta</dt>
+        <dd class="m-0 mt-1 font-display text-3xl sm:text-4xl">
+          {updatedLabel ?? 'Pendiente'}
+        </dd>
+      </div>
+    </dl>
+
+    {
+      !complete && cards.length > 0 && (
+        <p class="mt-4 text-sm text-muted">
+          Listado parcial: {cards.length} de {total} pull requests. La consulta a GitHub no devolvió el
+          conjunto completo y el build ha seguido con estos datos.
+        </p>
+      )
+    }
+
+    {
+      cards.length === 0 ? (
+        <div class="todo mt-8">
+          <p class="todo-kicker">Sin datos</p>
+          <p class="mt-2 mb-0">
+            No hay pull requests en la caché. El próximo despliegue las pedirá a GitHub.
+          </p>
+        </div>
+      ) : (
+        <ul class="mt-8 grid list-none gap-4 p-0">
+          {cards.map((card) => (
+            <li>
+              <article class="panel p-5 sm:p-6">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p class="m-0 break-words font-mono text-sm text-accent">
+                    {card.repo}
+                    {card.number ? <span class="text-muted"> #{card.number}</span> : null}
+                  </p>
+                  <time class="whitespace-nowrap text-sm text-muted" datetime={card.mergedAt}>
+                    {card.dateLabel}
+                  </time>
+                </div>
+                <h3 class="mt-3 text-xl text-pretty">
+                  <a
+                    class="text-ink no-underline hover:text-accent hover:underline"
+                    href={card.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span lang="en">{card.title}</span>
+                    <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                  </a>
+                </h3>
+                {card.summary && (
+                  <p class="mt-3 mb-0 border-l-2 border-accent pl-3 leading-relaxed">{card.summary}</p>
+                )}
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
