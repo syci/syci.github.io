@@ -107,7 +107,7 @@ export const site: SiteConfig = {
     },
     {
       title: 'Gestión de proyectos ERP',
-      text: 'Gestiono proyectos ERP con SCRUM y Kanban.',
+      text: 'Gestiono proyectos ERP con Scrum y Kanban.',
     },
     {
       title: 'Desarrollo en Python',
