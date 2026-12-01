@@ -21,23 +21,24 @@ const photoSrc = photo
           <img
             src={photoSrc}
             alt={site.photoAlt}
-            width="640"
-            height="800"
-            class="aspect-[4/5] w-full max-w-xs rounded-lg object-cover md:max-w-none"
+            width="400"
+            height="400"
+            class="aspect-square w-full max-w-xs rounded-lg object-cover md:max-w-none"
           />
         ) : (
-          <div class="todo grid aspect-[4/5] w-full max-w-xs place-items-center text-center md:max-w-none">
-            <div>
-              <p class="todo-kicker">Pendiente</p>
-              <p class="mt-3 mb-0 font-display text-3xl">TODO: fotografía</p>
-            </div>
+          <div class="panel grid aspect-square w-full max-w-xs place-items-center text-center md:max-w-none">
+            <p class="m-0 font-mono text-sm text-muted">Sin fotografía</p>
           </div>
         )
       }
 
       <div>
-        <p class="m-0 max-w-2xl text-lg leading-relaxed">{site.aboutLead}</p>
-        <div class="mt-6 grid max-w-2xl gap-4">
+        {
+          site.aboutLead ? (
+            <p class="m-0 max-w-2xl text-lg leading-relaxed">{site.aboutLead}</p>
+          ) : null
+        }
+        <div class:list={['grid max-w-2xl gap-4', site.aboutLead ? 'mt-6' : '']}>
           {
             site.about.filter(Boolean).map((paragraph) =>
               isPlaceholder(paragraph) ? (

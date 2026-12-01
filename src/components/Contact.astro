@@ -11,6 +11,9 @@ type Item = {
 };
 
 const email = site.email.trim();
+const at = email.indexOf('@');
+const emailUser = at > 0 ? email.slice(0, at) : '';
+const emailHost = at > 0 ? email.slice(at + 1) : '';
 const linkedin = site.linkedin.trim();
 const x = site.xHandle.trim();
 const xHref = x ? (x.startsWith('http') ? x : `https://x.com/${x.replace(/^@/, '')}`) : '';
@@ -24,9 +27,6 @@ const items: Item[] = [
     note: `github.com/${site.github.handle}`,
     rel: 'me noopener noreferrer',
   },
-  email
-    ? { label: 'Correo', value: email, href: `mailto:${email}`, pending: false }
-    : { label: 'Correo', value: 'TODO: correo electrónico.', pending: true },
   linkedin.startsWith('http')
     ? {
         label: 'LinkedIn',
@@ -36,7 +36,7 @@ const items: Item[] = [
         note: linkedin.replace(/^https?:\/\//, ''),
         rel: 'me noopener noreferrer',
       }
-    : { label: 'LinkedIn', value: 'TODO: URL de LinkedIn.', pending: true },
+    : { label: 'LinkedIn', value: 'Pendiente: perfil de LinkedIn.', pending: true },
   x
     ? {
         label: 'X',
@@ -45,18 +45,42 @@ const items: Item[] = [
         pending: false,
         rel: 'me noopener noreferrer',
       }
-    : { label: 'X', value: 'TODO: usuario de X. La cuenta ya existe.', pending: true },
+    : { label: 'X', value: 'Pendiente: usuario de X.', pending: true },
 ];
 ---
 
 <section id="contacto" aria-labelledby="contacto-titulo" class="border-t border-line">
   <div class="wrap py-16 sm:py-24">
-    <p class="kicker">// 05</p>
+    <p class="kicker">// 06</p>
     <h2 id="contacto-titulo" class="mt-3 text-4xl text-balance sm:text-5xl">Contacto</h2>
-    <p class="mt-4 max-w-2xl text-lg text-muted">
-      El enlace de GitHub ya está activo. Correo, LinkedIn y X quedan pendientes.
-    </p>
+    <p class="mt-4 max-w-2xl text-lg text-muted">GitHub, correo, LinkedIn y X.</p>
     <ul class="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2">
+      {
+        emailUser && emailHost ? (
+          <li class="h-full">
+            <a
+              class="panel block h-full p-5 no-underline hover:border-accent sm:p-6"
+              href="#contacto"
+              data-email
+              data-user={emailUser}
+              data-host={emailHost}
+            >
+              <p class="kicker">Correo</p>
+              <h3 class="mt-3 text-2xl text-ink">
+                {emailUser}&#64;{emailHost}
+              </h3>
+            </a>
+          </li>
+        ) : (
+          <li class="h-full">
+            <div class="todo h-full">
+              <p class="todo-kicker">Pendiente</p>
+              <h3 class="mt-3 text-2xl">Correo</h3>
+              <p class="mt-2 mb-0">Pendiente: correo electrónico.</p>
+            </div>
+          </li>
+        )
+      }
       {
         items.map((item) => (
           <li class="h-full">
@@ -86,4 +110,14 @@ const items: Item[] = [
       }
     </ul>
   </div>
+  <script is:inline>
+    (function () {
+      var link = document.querySelector('[data-email]');
+      if (!link) return;
+      var user = link.getAttribute('data-user') || '';
+      var host = link.getAttribute('data-host') || '';
+      if (!user || !host) return;
+      link.href = 'mailto:' + user + '@' + host;
+    })();
+  </script>
 </section>

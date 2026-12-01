@@ -1,8 +1,6 @@
 /**
  * Información personal del sitio.
- * Edita solo este archivo para cambiar nombre, textos, enlaces y foto.
- * Los textos que empiezan por "TODO" se muestran como pendientes.
- * Los campos vacíos (foto, correo, LinkedIn, X) también se muestran como pendientes.
+ * Edita solo este archivo para cambiar nombre, textos, enlaces, foto y trayectoria.
  */
 
 export type Specialty = {
@@ -21,10 +19,18 @@ export type Tool = {
   note: string;
 };
 
+export type Job = {
+  period: string;
+  title: string;
+  org: string;
+  detail?: string;
+};
+
 export type SiteConfig = {
   name: string;
   shortName: string;
   role: string;
+  subtitle: string;
   location: string;
   description: string;
   siteUrl: string;
@@ -32,50 +38,50 @@ export type SiteConfig = {
     handle: string;
     url: string;
   };
-  /** Resumen visible en Sobre mí. Redactado solo con datos conocidos; puedes reescribirlo. */
+  /** Resumen opcional encima de la biografía. Vacío si no hace falta. */
   aboutLead: string;
-  /** TODO: sustituye cada párrafo. Si quitas el prefijo TODO, se muestra como texto normal. */
   intro: string;
-  /** TODO: biografía. Añade más cadenas para más párrafos. */
   about: string[];
-  /** TODO: archivo en public/, por ejemplo "/mario.jpg". Vacío = marcador. */
   photoSrc: string;
-  /** TODO: descripción de la foto para lectores de pantalla. */
   photoAlt: string;
-  /** TODO: correo. Vacío = marcador. */
   email: string;
-  /** TODO: URL completa de LinkedIn. Vacío = marcador. */
   linkedin: string;
-  /** TODO: usuario de X, sin @. La cuenta existe; falta el usuario. Vacío = marcador. */
   xHandle: string;
   tags: string[];
   facts: Fact[];
-  /** Herramientas del día a día con Odoo. Se pueden reescribir. */
   stack: Tool[];
+  experience: Job[];
+  training: string;
   specialties: Specialty[];
 };
 
 export const site: SiteConfig = {
   name: 'Mario José Montes Penichet',
   shortName: 'Mario Montes',
-  role: 'Desarrollador Odoo · Localización fiscal española',
-  location: 'Canarias, España',
+  role: 'Senior Odoo Developer & ERP Consultant · Project Manager',
+  subtitle: 'Localización fiscal española',
+  location: 'Las Palmas de Gran Canaria, Canarias',
   description:
-    'Desarrollador Odoo en Canarias, especializado en localización fiscal española: SII, Veri*Factu, IGIC y modelos de la AEAT. Contribuciones a la OCA.',
+    'Senior Odoo Developer y consultor ERP en Las Palmas de Gran Canaria. Implantación de Odoo, gestión de proyectos y localización fiscal española en la OCA.',
   siteUrl: 'https://syci.github.io',
   github: {
     handle: 'syci',
     url: 'https://github.com/syci',
   },
-  aboutLead:
-    'Desarrollador Odoo afincado en Canarias. Colabora con la Odoo Community Association (OCA) en la localización fiscal española: AEAT, Agencia Tributaria Canaria, SII, IGIC, Veri*Factu y modelos como el 190.',
-  intro: 'TODO: presentación breve (dos o tres frases sobre ti y tu trabajo).',
-  about: ['TODO: biografía (recorrido, relación con Odoo y con la localización fiscal).'],
-  photoSrc: '',
-  photoAlt: 'TODO: texto alternativo de la fotografía.',
-  email: '',
-  linkedin: '',
-  xHandle: '',
+  aboutLead: '',
+  intro:
+    'Más de 25 años en tecnología: desarrollo e implantación de Odoo ERP y gestión de proyectos. Contribuyo a la OCA en la localización fiscal española.',
+  about: [
+    'Con más de 25 años de experiencia en tecnología, me especializo en el desarrollo e implantación de Odoo ERP y en la gestión de proyectos tecnológicos para empresas de distintos sectores.',
+    'Mi perfil combina lo técnico y lo estratégico: desarrollo en Python, despliegue y automatización de servicios con Docker, administración de servidores Linux y gestión de infraestructuras SaaS. Esto me permite no solo implementar soluciones, sino diseñar sistemas robustos, escalables y automatizados de principio a fin.',
+    'A lo largo de mi carrera he liderado implantaciones ERP, migraciones hacia entornos Open Source, proyectos de virtualización de infraestructuras, administración de sistemas e integración entre aplicaciones. Además, he impartido formación en Odoo tanto en empresas como en centros de Formación Profesional.',
+    'Apasionado de la tecnología libre y de la consolidación de herramientas Open Source en entornos empresariales Linux.',
+  ],
+  photoSrc: '/mario.webp',
+  photoAlt: 'Mario José Montes Penichet',
+  email: 'mario.montes@syci.es',
+  linkedin: 'https://www.linkedin.com/in/syci/',
+  xHandle: 'MarioMontesSyci',
   tags: ['SII', 'Veri*Factu', 'IGIC', 'Modelo 190', 'Odoo 16–18'],
   stack: [
     {
@@ -94,10 +100,66 @@ export const site: SiteConfig = {
       name: 'PostgreSQL',
       note: 'Base de datos de las instancias Odoo.',
     },
+    {
+      name: 'Docker',
+      note: 'Despliegue y automatización de servicios.',
+    },
+    {
+      name: 'Linux',
+      note: 'Administración de servidores e infraestructuras.',
+    },
+    {
+      name: 'SQL',
+      note: 'Consultas y modelo de datos de las instancias.',
+    },
+    {
+      name: 'Git',
+      note: 'Control de versiones y automatización con GitHub Actions.',
+    },
   ],
+  experience: [
+    {
+      period: '2025–hoy',
+      title: 'Project Manager & Odoo Development Consultant',
+      org: 'Binhex (Binhex Cloud | ERP Online Odoo) · Las Palmas',
+    },
+    {
+      period: '2022–2025',
+      title: 'Consultor Odoo – Delegado Canarias',
+      org: 'Comunitea',
+    },
+    {
+      period: '2010–2025',
+      title: 'Consultor IT freelance / Odoo Developer & Consultant',
+      org: 'Clientes como TIRMA SA, Club Baloncesto Gran Canaria y ALFA 90',
+    },
+    {
+      period: '2017–2018',
+      title: 'Sys Admin',
+      org: 'edataconsulting',
+    },
+    {
+      period: '2015–2017',
+      title: 'IT Manager',
+      org: 'Fundación Canaria Yrichen',
+      detail: 'Renovación IT hacia Open Source.',
+    },
+    {
+      period: '2001–2010',
+      title: 'Consultor y desarrollador',
+      org: 'Qwerty Sistemas S.A.L.',
+      detail: '.NET C#, Java, Oracle, SQL Server y VMware.',
+    },
+    {
+      period: '1993–2001',
+      title: 'Jefe de servicio y cadena de montaje',
+      org: 'Megastore Computer Canarias',
+    },
+  ],
+  training: 'Imparte formación en Odoo en empresas y en centros de Formación Profesional.',
   facts: [
-    { label: 'Lugar', value: 'Canarias, España' },
-    { label: 'Oficio', value: 'Desarrollador Odoo' },
+    { label: 'Lugar', value: 'Las Palmas de Gran Canaria' },
+    { label: 'Oficio', value: 'Odoo ERP · Project Manager' },
     { label: 'Comunidad', value: 'OCA · github.com/syci' },
     { label: 'Ámbito', value: 'Localización fiscal española' },
   ],
