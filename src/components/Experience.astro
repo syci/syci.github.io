@@ -1,0 +1,28 @@
+---
+import { site } from '../config';
+---
+
+<section id="experiencia" aria-labelledby="experiencia-titulo" class="border-t border-line">
+  <div class="wrap py-16 sm:py-24">
+    <p class="kicker">// 02 · timeline</p>
+    <h2 id="experiencia-titulo" class="mt-3 max-w-3xl text-4xl text-balance sm:text-5xl">Experiencia</h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      De la más reciente a la más antigua. Los periodos largos conviven con encargos más concretos.
+    </p>
+    <ol class="mt-10 grid list-none gap-3 p-0">
+      {
+        site.experience.map((job) => (
+          <li class="panel grid gap-2 px-5 py-4 sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:items-start sm:gap-6">
+            <p class="m-0 font-mono text-sm text-accent">{job.period}</p>
+            <div>
+              <h3 class="text-lg text-pretty">{job.title}</h3>
+              <p class="m-0 mt-1 text-muted">{job.org}</p>
+              {job.detail && <p class="m-0 mt-2 text-sm leading-relaxed">{job.detail}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-6 mb-0 max-w-2xl font-mono text-sm text-blue">// {site.training}</p>
+  </div>
+</section>

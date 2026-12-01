@@ -24,20 +24,22 @@ npm run fetch-prs
 
 Todo el texto personal está en un solo archivo: [`src/config.ts`](src/config.ts).
 
-Ahí se cambian el nombre, el título, la presentación, la biografía, la foto y los enlaces. Los textos que empiezan por `TODO`, y los campos vacíos, se muestran en la página como pendientes:
+Ahí se cambian el nombre, el título, la presentación, la biografía, la foto, la trayectoria y los enlaces. Un campo vacío se muestra como pendiente.
 
 | Campo | Qué poner |
 | --- | --- |
-| `intro` | Presentación breve del inicio. Quita el prefijo `TODO` para que deje de verse como pendiente. |
+| `intro` | Presentación breve del inicio. |
 | `about` | Biografía, un párrafo por cadena. |
-| `aboutLead` | Resumen ya visible. Puedes reescribirlo. |
-| `photoSrc` | Ruta de una imagen en `public/`, por ejemplo `/mario.jpg`. Vacío mientras no haya foto. |
+| `aboutLead` | Resumen opcional encima de la biografía. |
+| `role`, `subtitle` | Titular y línea de localización fiscal. |
+| `photoSrc` | Ruta de una imagen en `public/`, por ejemplo `/mario.webp`. |
 | `photoAlt` | Texto alternativo de esa foto. |
-| `email` | Correo. Vacío mientras no quieras publicarlo. |
+| `email` | Correo. En la página el enlace `mailto` se monta en el navegador. |
 | `linkedin` | URL completa del perfil. |
-| `xHandle` | Usuario de X, sin `@`. La cuenta ya existe; falta el usuario. |
+| `xHandle` | Usuario de X, sin `@`. |
+| `experience`, `training` | Trayectoria y formación. |
 | `specialties`, `facts`, `tags` | Especialidades y datos de la ficha. |
-| `stack` | Herramientas (Odoo, Python, XML, PostgreSQL). Nombre y una frase. |
+| `stack` | Herramientas. Nombre y una frase. |
 
 ## Resúmenes de las pull requests
 

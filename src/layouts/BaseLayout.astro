@@ -31,7 +31,7 @@ const knowsAbout = [
 const person: Record<string, unknown> = {
   '@type': 'Person',
   name: site.name,
-  jobTitle: 'Desarrollador Odoo',
+  jobTitle: site.role,
   description: site.description,
   url: canonicalURL.href,
   homeLocation: {
@@ -46,7 +46,6 @@ const person: Record<string, unknown> = {
   sameAs,
   knowsAbout,
 };
-if (site.email.trim()) person.email = site.email.trim();
 if (site.photoSrc.trim()) {
   person.image = new URL(site.photoSrc.replace(/^\//, ''), origin).href;
 }
