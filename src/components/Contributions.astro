@@ -65,7 +65,8 @@ const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
       Contribuciones a OCA
     </h2>
     <p class="mt-4 max-w-2xl text-lg text-muted">
-      Pull requests ya fusionadas en la Odoo Community Association en las que he aportado código, de la más reciente a la más antigua.
+      Una selección de pull requests ya fusionadas en la Odoo Community Association en las que he aportado código, de la más reciente a la más antigua.
+      El resto de mi actividad está en GitHub, en los enlaces del final de esta sección.
       El título es el de GitHub. Cuando hay un resumen en castellano, aparece debajo.
     </p>
 
@@ -137,5 +138,13 @@ const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
         </ul>
       )
     }
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="https://github.com/pulls?q=is%3Apr+author%3Asyci+org%3AOCA" target="_blank" rel="noopener noreferrer">
+        todas mis contribuciones a OCA<span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/syci" target="_blank" rel="noopener noreferrer">
+        perfil de GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    </div>
   </div>
 </section>
