@@ -11,9 +11,7 @@ type Item = {
 };
 
 const email = site.email.trim();
-const at = email.indexOf('@');
-const emailUser = at > 0 ? email.slice(0, at) : '';
-const emailHost = at > 0 ? email.slice(at + 1) : '';
+const emailHref = email.includes('@') ? `mailto:${email}` : '';
 const linkedin = site.linkedin.trim();
 const x = site.xHandle.trim();
 const xHref = x ? (x.startsWith('http') ? x : `https://x.com/${x.replace(/^@/, '')}`) : '';
@@ -56,19 +54,14 @@ const items: Item[] = [
     <p class="mt-4 max-w-2xl text-lg text-muted">GitHub, correo, LinkedIn y X.</p>
     <ul class="mt-10 grid list-none gap-4 p-0 sm:grid-cols-2">
       {
-        emailUser && emailHost ? (
+        emailHref ? (
           <li class="h-full">
             <a
               class="panel block h-full p-5 no-underline hover:border-accent sm:p-6"
-              href="#contacto"
-              data-email
-              data-user={emailUser}
-              data-host={emailHost}
+              href={emailHref}
             >
               <p class="kicker">Correo</p>
-              <h3 class="mt-3 text-2xl text-ink">
-                {emailUser}&#64;{emailHost}
-              </h3>
+              <h3 class="mt-3 text-2xl text-ink">{email}</h3>
             </a>
           </li>
         ) : (
@@ -110,14 +103,4 @@ const items: Item[] = [
       }
     </ul>
   </div>
-  <script is:inline>
-    (function () {
-      var link = document.querySelector('[data-email]');
-      if (!link) return;
-      var user = link.getAttribute('data-user') || '';
-      var host = link.getAttribute('data-host') || '';
-      if (!user || !host) return;
-      link.href = 'mailto:' + user + '@' + host;
-    })();
-  </script>
 </section>

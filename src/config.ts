@@ -3,6 +3,11 @@
  * Edita solo este archivo para cambiar nombre, textos, enlaces, foto y trayectoria.
  */
 
+import ocaExcludedPrs from './data/oca-excludes.json';
+
+/** PRs de OCA que no se listan en el sitio, aunque syci las hubiera abierto. */
+export { ocaExcludedPrs };
+
 export type Specialty = {
   id: 'sii' | 'verifactu' | 'igic' | 'modelos' | 'odoo';
   title: string;
@@ -158,7 +163,7 @@ export const site: SiteConfig = {
     },
   ],
   migrations: 'Migraciones de Odoo realizadas con éxito desde la versión 8.',
-  training: 'Imparte formación en Odoo en empresas y en centros de Formación Profesional.',
+  training: 'Imparto formación en Odoo en empresas y en centros de Formación Profesional.',
   facts: [
     { label: 'Lugar', value: 'Las Palmas de Gran Canaria' },
     { label: 'Oficio', value: 'Odoo ERP · Project Manager' },

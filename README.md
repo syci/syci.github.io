@@ -34,7 +34,7 @@ Ahí se cambian el nombre, el título, la presentación, la biografía, la foto,
 | `role`, `subtitle` | Titular y línea de localización fiscal. |
 | `photoSrc` | Ruta de una imagen en `public/`, por ejemplo `/mario.webp`. |
 | `photoAlt` | Texto alternativo de esa foto. |
-| `email` | Correo. En la página el enlace `mailto` se monta en el navegador. |
+| `email` | Correo. El enlace `mailto` va directo en el HTML. |
 | `linkedin` | URL completa del perfil. |
 | `xHandle` | Usuario de X, sin `@`. |
 | `experience`, `training` | Trayectoria y formación. |
@@ -51,6 +51,8 @@ author:syci org:OCA is:pr is:merged
 
 Ordena los resultados por fecha de fusión, de más reciente a más antigua, y pinta una tarjeta con repositorio, título, fecha, enlace y, si existe, un resumen en castellano.
 
+Solo se listan las pull requests con al menos un commit de `syci` (por usuario de GitHub o por el correo del autor). Además, [`src/data/oca-excludes.json`](src/data/oca-excludes.json) excluye claves concretas (`OCA/repositorio#número`), aunque el commit sea de syci. El refresco semanal aplica las mismas reglas, y el recuento de PRs y repositorios que se muestra en la página sale de esa lista ya filtrada.
+
 Los resúmenes viven en [`src/data/pr-summaries.json`](src/data/pr-summaries.json). La clave es `OCA/repositorio#número`:
 
 ```json
@@ -61,7 +63,7 @@ Los resúmenes viven en [`src/data/pr-summaries.json`](src/data/pr-summaries.jso
 
 Si una pull request no tiene entrada, la tarjeta muestra solo el título. Para añadir o corregir un resumen, edita ese JSON y no hace falta tocar el HTML.
 
-La caché de respaldo está en [`src/data/oca-prs.json`](src/data/oca-prs.json). Si la API falla, el script la deja como está (o escribe un listado vacío si todavía no existía) y el build continúa. El workflow hace como mucho unas pocas llamadas por ejecución.
+La caché de respaldo está en [`src/data/oca-prs.json`](src/data/oca-prs.json). Si la API falla, el script la deja como está (o escribe un listado vacío si todavía no existía) y el build continúa. El workflow consulta la búsqueda y, para cada candidato, los commits del PR. No hace falta ningún secreto adicional.
 
 El token del workflow es el `GITHUB_TOKEN` automático de GitHub Actions. No crees un secreto para esto y no lo commits.
 

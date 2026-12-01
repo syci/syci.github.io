@@ -1,7 +1,7 @@
 {
   "source": "author:syci org:OCA is:pr is:merged",
-  "fetchedAt": "2026-11-30T22:53:34.959Z",
-  "totalCount": 10,
+  "fetchedAt": "2026-12-01T09:17:18.979Z",
+  "totalCount": 5,
   "complete": true,
   "items": [
     {
@@ -11,14 +11,6 @@
       "title": "[18.0][FIX] l10n_es_aeat_sii_oca: casar el número de proveedor recortado",
       "url": "https://github.com/OCA/l10n-spain/pull/5395",
       "mergedAt": "2026-11-10T10:17:34Z"
-    },
-    {
-      "key": "OCA/stock-logistics-workflow#2532",
-      "repo": "OCA/stock-logistics-workflow",
-      "number": 2532,
-      "title": "[14.0][IMP] update OCA repository template to v1.45",
-      "url": "https://github.com/OCA/stock-logistics-workflow/pull/2532",
-      "mergedAt": "2026-10-27T09:40:41Z"
     },
     {
       "key": "OCA/l10n-spain#5265",
@@ -35,38 +27,6 @@
       "title": "[18.0][FIX] l10n_es_aeat_sii_oca: allow readonly accounting users to read SII registration keys",
       "url": "https://github.com/OCA/l10n-spain/pull/5260",
       "mergedAt": "2026-09-25T14:37:45Z"
-    },
-    {
-      "key": "OCA/sale-workflow#4033",
-      "repo": "OCA/sale-workflow",
-      "number": 4033,
-      "title": "[17.0][MIG] sale_partner_pricelist",
-      "url": "https://github.com/OCA/sale-workflow/pull/4033",
-      "mergedAt": "2026-08-27T08:43:56Z"
-    },
-    {
-      "key": "OCA/web#3371",
-      "repo": "OCA/web",
-      "number": 3371,
-      "title": "[17.0] [MIG] web_font_size_report_layout",
-      "url": "https://github.com/OCA/web/pull/3371",
-      "mergedAt": "2026-03-09T22:08:38Z"
-    },
-    {
-      "key": "OCA/web#3271",
-      "repo": "OCA/web",
-      "number": 3271,
-      "title": "[16.0] [ADD] web_font_size_report_layout",
-      "url": "https://github.com/OCA/web/pull/3271",
-      "mergedAt": "2026-01-06T14:21:58Z"
-    },
-    {
-      "key": "OCA/l10n-spain#4569",
-      "repo": "OCA/l10n-spain",
-      "number": 4569,
-      "title": "[16.0][ADD] l10n_es_igic | l10n_es_igic_verifactu_oca: Posición fiscal arrendamientos Canarias",
-      "url": "https://github.com/OCA/l10n-spain/pull/4569",
-      "mergedAt": "2025-11-13T19:13:15Z"
     },
     {
       "key": "OCA/l10n-spain#4443",

@@ -4,7 +4,14 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import summaries from '../src/data/pr-summaries.json' with { type: 'json' };
-import { fetchMergedPulls, main, normalizeItems } from './fetch-oca-prs.mjs';
+import cache from '../src/data/oca-prs.json' with { type: 'json' };
+import {
+  EXCLUDED_PR_KEYS,
+  fetchMergedPulls,
+  isSyciAuthoredCommit,
+  main,
+  normalizeItems,
+} from './fetch-oca-prs.mjs';
 
 const silent = { log() {}, warn() {} };
 
@@ -25,6 +32,40 @@ function jsonResponse(body, status = 200) {
   });
 }
 
+function syciCommit() {
+  return {
+    author: { login: 'syci' },
+    commit: { author: { name: 'Mario Montes', email: 'admin@syci.es' } },
+  };
+}
+
+function otherCommit(login, email, name) {
+  return {
+    author: { login },
+    commit: { author: { name, email } },
+  };
+}
+
+function isCommitsUrl(url) {
+  return /\/repos\/[^/]+\/[^/]+\/pulls\/\d+\/commits/.test(String(url));
+}
+
+function commitsKey(url) {
+  const match = String(url).match(/\/repos\/([^/]+)\/([^/]+)\/pulls\/(\d+)\/commits/);
+  if (!match) return '';
+  return `${match[1]}/${match[2]}#${match[3]}`;
+}
+
+function fetchImplFor(searchBody, commitsByKey = {}) {
+  return async (url) => {
+    if (isCommitsUrl(url)) {
+      const key = commitsKey(url);
+      return jsonResponse(commitsByKey[key] ?? [syciCommit()]);
+    }
+    return jsonResponse(searchBody);
+  };
+}
+
 test('ordena por fecha de fusión y usa la clave OCA/repo#número', () => {
   const items = normalizeItems([
     pull('OCA/web', 3271, '2026-01-06T14:21:58Z', 'Older'),
@@ -38,14 +79,37 @@ test('ordena por fecha de fusión y usa la clave OCA/repo#número', () => {
   assert.equal(items[0].url, 'https://github.com/OCA/l10n-spain/pull/5395');
 });
 
+test('reconoce commits de syci por login o por correo', () => {
+  assert.equal(isSyciAuthoredCommit(syciCommit()), true);
+  assert.equal(
+    isSyciAuthoredCommit({
+      author: { login: null },
+      commit: { author: { email: 'mario.montes@syci.es', name: 'Mario' } },
+    }),
+    true,
+  );
+  assert.equal(
+    isSyciAuthoredCommit({
+      author: { login: null },
+      commit: { author: { email: '123+syci@users.noreply.github.com', name: 'Mario' } },
+    }),
+    true,
+  );
+  assert.equal(
+    isSyciAuthoredCommit(otherCommit('ajfebres', 'febresaj@gmail.com', 'Abraham Jesús')),
+    false,
+  );
+});
+
 test('no envía Authorization si no hay token', async () => {
   /** @type {string | undefined} */
   let authorization;
   /** @type {string | undefined} */
   let userAgent;
-  const fetchImpl = async (_url, options) => {
+  const fetchImpl = async (url, options) => {
     authorization = options.headers.Authorization;
     userAgent = options.headers['User-Agent'];
+    if (isCommitsUrl(url)) return jsonResponse([syciCommit()]);
     return jsonResponse({
       total_count: 1,
       items: [pull('OCA/web', 9, '2025-01-01T00:00:00Z')],
@@ -59,9 +123,10 @@ test('no envía Authorization si no hay token', async () => {
 });
 
 test('pagina como máximo el número de llamadas indicado', async () => {
-  let calls = 0;
+  let searchCalls = 0;
   const fetchImpl = async (url) => {
-    calls += 1;
+    if (isCommitsUrl(url)) return jsonResponse([syciCommit()]);
+    searchCalls += 1;
     const page = Number(new URL(url).searchParams.get('page'));
     return jsonResponse({
       total_count: 5,
@@ -74,9 +139,39 @@ test('pagina como máximo el número de llamadas indicado', async () => {
     maxPages: 3,
     now: () => new Date('2026-11-30T00:00:00Z'),
   });
-  assert.equal(calls, 3);
+  assert.equal(searchCalls, 3);
   assert.equal(payload.complete, false);
   assert.equal(payload.items[0].number, 3);
+  assert.equal(payload.totalCount, 3);
+});
+
+test('descarta PRs sin commits de syci y las de la lista de exclusión', async () => {
+  const fetchImpl = fetchImplFor(
+    {
+      total_count: 3,
+      items: [
+        pull('OCA/l10n-spain', 5395, '2026-11-10T10:17:34Z', 'Keep'),
+        pull('OCA/web', 3271, '2026-01-06T14:21:58Z', 'Foreign code'),
+        pull('OCA/stock-logistics-workflow', 2532, '2026-10-27T09:40:41Z', 'Template'),
+      ],
+    },
+    {
+      'OCA/l10n-spain#5395': [syciCommit()],
+      'OCA/web#3271': [otherCommit('ajfebres', 'febresaj@gmail.com', 'Abraham Jesús')],
+      'OCA/stock-logistics-workflow#2532': [syciCommit()],
+    },
+  );
+  const payload = await fetchMergedPulls({
+    fetchImpl,
+    now: () => new Date('2026-12-01T00:00:00Z'),
+  });
+  assert.deepEqual(
+    payload.items.map((item) => item.key),
+    ['OCA/l10n-spain#5395'],
+  );
+  assert.equal(payload.totalCount, 1);
+  assert.equal(payload.complete, true);
+  assert.ok(EXCLUDED_PR_KEYS.includes('OCA/stock-logistics-workflow#2532'));
 });
 
 test('si la API falla, conserva la caché y no lanza', async () => {
@@ -106,11 +201,10 @@ test('si la API falla y no hay caché, escribe un listado vacío', async () => {
 test('una respuesta válida sustituye la caché', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'oca-prs-'));
   const cachePath = path.join(dir, 'oca-prs.json');
-  const fetchImpl = async () =>
-    jsonResponse({
-      total_count: 1,
-      items: [pull('OCA/l10n-spain', 4440, '2025-10-09T18:36:58Z', 'Install fix')],
-    });
+  const fetchImpl = fetchImplFor({
+    total_count: 1,
+    items: [pull('OCA/l10n-spain', 4440, '2025-10-09T18:36:58Z', 'Install fix')],
+  });
   await main({
     token: '',
     fetchImpl,
@@ -124,26 +218,40 @@ test('una respuesta válida sustituye la caché', async () => {
   await rm(dir, { recursive: true });
 });
 
-test('los resúmenes prefijados usan la clave OCA/repo#número', () => {
+test('los resúmenes y la caché solo cubren PRs con código de syci', () => {
   const required = [
     'OCA/l10n-spain#5395',
     'OCA/l10n-spain#5260',
     'OCA/l10n-spain#5265',
+    'OCA/l10n-spain#4443',
+    'OCA/l10n-spain#4440',
+  ];
+  const excluded = [
     'OCA/l10n-spain#4569',
     'OCA/web#3271',
     'OCA/web#3371',
-    'OCA/l10n-spain#4443',
-    'OCA/l10n-spain#4440',
     'OCA/sale-workflow#4033',
     'OCA/stock-logistics-workflow#2532',
   ];
+
   for (const [key, value] of Object.entries(summaries)) {
     assert.match(key, /^OCA\/[A-Za-z0-9_.-]+#\d+$/);
     assert.equal(typeof value, 'string');
     assert.ok(value.length > 20, key);
+    assert.equal(excluded.includes(key), false, key);
   }
   for (const key of required) {
     assert.equal(typeof summaries[key], 'string', key);
     assert.equal(summaries[key].includes('TODO'), false, key);
+  }
+  for (const key of excluded) {
+    assert.equal(summaries[key], undefined, key);
+  }
+
+  const cacheKeys = (cache.items ?? []).map((item) => item.key);
+  assert.deepEqual(cacheKeys.slice().sort(), required.slice().sort());
+  assert.equal(cache.totalCount, required.length);
+  for (const key of excluded) {
+    assert.equal(cacheKeys.includes(key), false, key);
   }
 });
