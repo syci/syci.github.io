@@ -19,9 +19,9 @@ export type Fact = {
   value: string;
 };
 
-export type Tool = {
-  name: string;
-  note: string;
+export type Skill = {
+  title: string;
+  text: string;
 };
 
 export type Job = {
@@ -54,10 +54,9 @@ export type SiteConfig = {
   xHandle: string;
   tags: string[];
   facts: Fact[];
-  stack: Tool[];
+  skills: Skill[];
+  technologies: string[];
   experience: Job[];
-  migrations: string;
-  training: string;
   specialties: Specialty[];
 };
 
@@ -80,7 +79,7 @@ export const site: SiteConfig = {
   about: [
     'Con más de 25 años de experiencia en tecnología, me especializo en el desarrollo e implantación de Odoo ERP y en la gestión de proyectos tecnológicos para empresas de distintos sectores.',
     'Mi perfil combina lo técnico y lo estratégico: desarrollo en Python, despliegue y automatización de servicios con Docker, administración de servidores Linux y gestión de infraestructuras SaaS. Esto me permite no solo implementar soluciones, sino diseñar sistemas robustos, escalables y automatizados de principio a fin.',
-    'A lo largo de mi carrera he liderado implantaciones ERP, migraciones hacia entornos Open Source, proyectos de virtualización de infraestructuras, administración de sistemas e integración entre aplicaciones. Además, he impartido formación en Odoo tanto en empresas como en centros de Formación Profesional.',
+    'A lo largo de mi carrera he liderado implantaciones ERP, migraciones hacia entornos Open Source, proyectos de virtualización de infraestructuras, administración de sistemas e integración entre aplicaciones. Además, he impartido formación en Odoo a empresas.',
     'Apasionado de la tecnología libre y de la consolidación de herramientas Open Source en entornos empresariales Linux.',
   ],
   photoSrc: '/mario.webp',
@@ -89,39 +88,58 @@ export const site: SiteConfig = {
   linkedin: 'https://www.linkedin.com/in/syci/',
   xHandle: 'MarioMontesSyci',
   tags: ['SII', 'Veri*Factu', 'IGIC', 'Modelo 190', 'Odoo 16–18'],
-  stack: [
+  skills: [
     {
-      name: 'Odoo',
-      note: 'ERP donde vive la localización fiscal española, en las versiones 16, 17 y 18.',
+      title: 'Migraciones de Odoo',
+      text: 'He realizado con éxito migraciones de Odoo desde la versión 8.',
     },
     {
-      name: 'Python',
-      note: 'Lenguaje de los módulos de servidor: modelos, lógica y respuestas de Hacienda.',
+      title: 'Formación en Odoo',
+      text: 'Imparto formación en Odoo a empresas.',
     },
     {
-      name: 'XML',
-      note: 'Vistas, informes y datos con los que se define cada módulo.',
+      title: 'Desarrollo e implantación de Odoo ERP',
+      text: 'Me especializo en el desarrollo e implantación de Odoo ERP para empresas de distintos sectores.',
     },
     {
-      name: 'PostgreSQL',
-      note: 'Base de datos de las instancias Odoo.',
+      title: 'Localización fiscal española',
+      text: 'Contribuyo a la OCA en la localización fiscal española, ante la AEAT y la Agencia Tributaria Canaria, incluido el SII.',
     },
     {
-      name: 'Docker',
-      note: 'Despliegue y automatización de servicios.',
+      title: 'Gestión de proyectos ERP',
+      text: 'Gestiono proyectos ERP con SCRUM y Kanban.',
     },
     {
-      name: 'Linux',
-      note: 'Administración de servidores e infraestructuras.',
+      title: 'Desarrollo en Python',
+      text: 'Desarrollo en Python los módulos de servidor, los modelos y la lógica de las soluciones.',
     },
     {
-      name: 'SQL',
-      note: 'Consultas y modelo de datos de las instancias.',
+      title: 'Despliegue y automatización',
+      text: 'Despliego y automatizo servicios con Docker.',
     },
     {
-      name: 'Git',
-      note: 'Control de versiones y automatización con GitHub Actions.',
+      title: 'Linux e infraestructuras SaaS',
+      text: 'Administro servidores Linux e infraestructuras SaaS.',
     },
+    {
+      title: 'Integración entre aplicaciones',
+      text: 'He liderado la integración entre aplicaciones.',
+    },
+    {
+      title: 'Migraciones a Open Source',
+      text: 'He liderado migraciones hacia entornos Open Source.',
+    },
+  ],
+  technologies: [
+    'Odoo',
+    'Python',
+    'XML',
+    'PostgreSQL',
+    'Docker',
+    'Linux',
+    'SQL',
+    'Git',
+    'GitHub Actions',
   ],
   experience: [
     {
@@ -162,8 +180,6 @@ export const site: SiteConfig = {
       org: 'Megastore Computer Canarias',
     },
   ],
-  migrations: 'Migraciones de Odoo realizadas con éxito desde la versión 8.',
-  training: 'Imparto formación en Odoo en empresas y en centros de Formación Profesional.',
   facts: [
     { label: 'Lugar', value: 'Las Palmas de Gran Canaria' },
     { label: 'Oficio', value: 'Odoo ERP · Project Manager' },

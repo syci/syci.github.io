@@ -37,9 +37,10 @@ Ahí se cambian el nombre, el título, la presentación, la biografía, la foto,
 | `email` | Correo. El enlace `mailto` va directo en el HTML. |
 | `linkedin` | URL completa del perfil. |
 | `xHandle` | Usuario de X, sin `@`. |
-| `experience`, `training` | Trayectoria y formación. |
+| `experience` | Trayectoria. |
 | `specialties`, `facts`, `tags` | Especialidades y datos de la ficha. |
-| `stack` | Herramientas. Nombre y una frase. |
+| `skills` | Aptitudes para abordar los proyectos. Título y una frase. |
+| `technologies` | Tecnologías que se muestran como insignias en Skills. |
 
 ## Resúmenes de las pull requests
 
