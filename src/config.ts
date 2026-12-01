@@ -51,6 +51,7 @@ export type SiteConfig = {
   facts: Fact[];
   stack: Tool[];
   experience: Job[];
+  migrations: string;
   training: string;
   specialties: Specialty[];
 };
@@ -156,6 +157,7 @@ export const site: SiteConfig = {
       org: 'Megastore Computer Canarias',
     },
   ],
+  migrations: 'Migraciones de Odoo realizadas con éxito desde la versión 8.',
   training: 'Imparte formación en Odoo en empresas y en centros de Formación Profesional.',
   facts: [
     { label: 'Lugar', value: 'Las Palmas de Gran Canaria' },
