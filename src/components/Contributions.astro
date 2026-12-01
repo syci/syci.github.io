@@ -60,7 +60,7 @@ const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
 
 <section id="contribuciones" aria-labelledby="contribuciones-titulo" class="border-t border-line">
   <div class="wrap py-16 sm:py-24">
-    <p class="kicker">03</p>
+    <p class="kicker">// 04 · git log</p>
     <h2 id="contribuciones-titulo" class="mt-3 max-w-3xl text-4xl text-balance sm:text-5xl">
       Contribuciones a OCA
     </h2>
@@ -70,15 +70,15 @@ const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
     </p>
 
     <dl class="mt-8 grid gap-3 sm:grid-cols-3">
-      <div class="rounded-2xl border border-line bg-elev px-5 py-4">
+      <div class="panel px-5 py-4">
         <dt class="text-sm text-muted">PRs fusionadas</dt>
         <dd class="m-0 mt-1 font-display text-4xl">{total}</dd>
       </div>
-      <div class="rounded-2xl border border-line bg-elev px-5 py-4">
+      <div class="panel px-5 py-4">
         <dt class="text-sm text-muted">{complete ? 'Repositorios' : 'Repositorios listados'}</dt>
         <dd class="m-0 mt-1 font-display text-4xl">{repos}</dd>
       </div>
-      <div class="rounded-2xl border border-line bg-elev px-5 py-4">
+      <div class="panel px-5 py-4">
         <dt class="text-sm text-muted">Última consulta</dt>
         <dd class="m-0 mt-1 font-display text-3xl sm:text-4xl">
           {updatedLabel ?? 'Pendiente'}
@@ -107,7 +107,7 @@ const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
         <ul class="mt-8 grid list-none gap-4 p-0">
           {cards.map((card) => (
             <li>
-              <article class="rounded-2xl border border-line bg-elev p-5 sm:p-6">
+              <article class="panel p-5 sm:p-6">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p class="m-0 break-words font-mono text-sm text-accent">
                     {card.repo}
@@ -129,7 +129,7 @@ const updatedLabel = data.fetchedAt ? formatDate(data.fetchedAt) : null;
                   </a>
                 </h3>
                 {card.summary && (
-                  <p class="mt-3 mb-0 border-l-2 border-gold pl-3 leading-relaxed">{card.summary}</p>
+                  <p class="mt-3 mb-0 border-l-2 border-accent pl-3 leading-relaxed">{card.summary}</p>
                 )}
               </article>
             </li>

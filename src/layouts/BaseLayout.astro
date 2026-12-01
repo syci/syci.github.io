@@ -1,6 +1,6 @@
 ---
 import '@fontsource-variable/source-sans-3';
-import '@fontsource-variable/fraunces';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import { site } from '../config';
 import Header from '../components/Header.astro';
@@ -24,6 +24,10 @@ if (site.xHandle.trim()) {
   sameAs.push(handle.startsWith('http') ? handle : `https://x.com/${handle.replace(/^@/, '')}`);
 }
 
+const knowsAbout = [
+  ...new Set([...site.stack.map((tool) => tool.name), ...site.specialties.map((item) => item.title)]),
+];
+
 const person: Record<string, unknown> = {
   '@type': 'Person',
   name: site.name,
@@ -40,7 +44,7 @@ const person: Record<string, unknown> = {
     },
   },
   sameAs,
-  knowsAbout: site.specialties.map((item) => item.title),
+  knowsAbout,
 };
 if (site.email.trim()) person.email = site.email.trim();
 if (site.photoSrc.trim()) {
@@ -55,21 +59,19 @@ const jsonLd = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta id="theme-color" name="theme-color" content="#f3efe8" />
+    <meta id="theme-color" name="theme-color" content="#07110c" />
     <script is:inline>
       (function () {
         try {
           var stored = localStorage.getItem('theme');
-          var dark = stored
-            ? stored === 'dark'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = stored !== 'light';
           document.documentElement.classList.toggle('dark', dark);
           var meta = document.getElementById('theme-color');
-          if (meta) meta.setAttribute('content', dark ? '#0e141b' : '#f3efe8');
+          if (meta) meta.setAttribute('content', dark ? '#07110c' : '#f3f7f4');
         } catch (e) {}
       })();
     </script>
@@ -116,7 +118,7 @@ const jsonLd = JSON.stringify({
           button.setAttribute('aria-pressed', dark ? 'true' : 'false');
           button.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro');
           var meta = document.getElementById('theme-color');
-          if (meta) meta.setAttribute('content', dark ? '#0e141b' : '#f3efe8');
+          if (meta) meta.setAttribute('content', dark ? '#07110c' : '#f3f7f4');
         }
         sync();
         button.addEventListener('click', function () {

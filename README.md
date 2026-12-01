@@ -37,6 +37,7 @@ Ahí se cambian el nombre, el título, la presentación, la biografía, la foto 
 | `linkedin` | URL completa del perfil. |
 | `xHandle` | Usuario de X, sin `@`. La cuenta ya existe; falta el usuario. |
 | `specialties`, `facts`, `tags` | Especialidades y datos de la ficha. |
+| `stack` | Herramientas (Odoo, Python, XML, PostgreSQL). Nombre y una frase. |
 
 ## Resúmenes de las pull requests
 

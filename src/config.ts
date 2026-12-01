@@ -16,6 +16,11 @@ export type Fact = {
   value: string;
 };
 
+export type Tool = {
+  name: string;
+  note: string;
+};
+
 export type SiteConfig = {
   name: string;
   shortName: string;
@@ -45,6 +50,8 @@ export type SiteConfig = {
   xHandle: string;
   tags: string[];
   facts: Fact[];
+  /** Herramientas del día a día con Odoo. Se pueden reescribir. */
+  stack: Tool[];
   specialties: Specialty[];
 };
 
@@ -70,6 +77,24 @@ export const site: SiteConfig = {
   linkedin: '',
   xHandle: '',
   tags: ['SII', 'Veri*Factu', 'IGIC', 'Modelo 190', 'Odoo 16–18'],
+  stack: [
+    {
+      name: 'Odoo',
+      note: 'ERP donde vive la localización fiscal española, en las versiones 16, 17 y 18.',
+    },
+    {
+      name: 'Python',
+      note: 'Lenguaje de los módulos de servidor: modelos, lógica y respuestas de Hacienda.',
+    },
+    {
+      name: 'XML',
+      note: 'Vistas, informes y datos con los que se define cada módulo.',
+    },
+    {
+      name: 'PostgreSQL',
+      note: 'Base de datos de las instancias Odoo.',
+    },
+  ],
   facts: [
     { label: 'Lugar', value: 'Canarias, España' },
     { label: 'Oficio', value: 'Desarrollador Odoo' },

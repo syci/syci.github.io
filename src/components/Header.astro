@@ -4,6 +4,7 @@ import { withBase } from '../lib/paths';
 
 const links = [
   ['Sobre mí', '#sobre-mi'],
+  ['Stack', '#herramientas'],
   ['Especialidades', '#especialidades'],
   ['OCA', '#contribuciones'],
   ['Contacto', '#contacto'],
@@ -14,22 +15,22 @@ const links = [
   <div class="wrap flex items-center justify-between gap-3 py-3">
     <a href={withBase('/')} class="flex min-w-0 items-center gap-3 no-underline">
       <span
-        class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent font-display text-xl text-on-accent"
-        aria-hidden="true">M</span
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-accent font-mono text-lg text-on-accent"
+        aria-hidden="true">&gt;_</span
       >
       <span class="min-w-0 leading-tight">
-        <span class="block truncate font-display text-lg text-ink">{site.shortName}</span>
-        <span class="hidden text-xs text-muted sm:block">Odoo · Canarias</span>
+        <span class="block truncate font-mono text-base text-ink">{site.shortName}</span>
+        <span class="hidden font-mono text-xs text-muted sm:block">odoo@canarias</span>
       </span>
     </a>
 
     <div class="flex items-center gap-2">
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Secciones">
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Secciones">
         {
           links.map(([label, hash]) => (
             <a
               href={withBase(hash)}
-              class="rounded-full px-3 py-2 text-sm font-semibold text-ink no-underline hover:bg-elev hover:text-accent"
+              class="rounded-md px-3 py-2 font-mono text-sm text-ink no-underline hover:bg-elev hover:text-accent"
             >
               {label}
             </a>
@@ -40,9 +41,9 @@ const links = [
       <button
         type="button"
         data-theme-toggle
-        class="grid h-11 w-11 place-items-center rounded-full border border-line bg-elev text-ink"
-        aria-pressed="false"
-        aria-label="Activar tema oscuro"
+        class="grid h-11 w-11 place-items-center rounded-md border border-line bg-elev text-ink"
+        aria-pressed="true"
+        aria-label="Activar tema claro"
       >
         <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M16.2 3.4A7.8 7.8 0 1 0 20.6 15 6.2 6.2 0 0 1 16.2 3.4z"></path>
@@ -53,21 +54,21 @@ const links = [
         </svg>
       </button>
 
-      <details class="relative md:hidden">
+      <details class="relative lg:hidden">
         <summary
-          class="flex h-11 cursor-pointer items-center rounded-full border border-line bg-elev px-4 text-sm font-semibold"
+          class="flex h-11 cursor-pointer items-center rounded-md border border-line bg-elev px-4 font-mono text-sm"
         >
           Menú
         </summary>
         <nav
-          class="absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-line bg-elev p-2 shadow-[var(--shadow)]"
+          class="absolute right-0 z-50 mt-2 w-56 rounded-lg border border-line bg-elev p-2 shadow-[var(--shadow)]"
           aria-label="Secciones"
         >
           {
             links.map(([label, hash]) => (
               <a
                 href={withBase(hash)}
-                class="flex min-h-11 items-center rounded-xl px-3 font-semibold text-ink no-underline hover:bg-canvas"
+                class="flex min-h-11 items-center rounded-md px-3 font-mono text-ink no-underline hover:bg-canvas"
                 onclick="this.closest('details')?.removeAttribute('open')"
               >
                 {label}
